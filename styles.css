@@ -646,6 +646,52 @@ a {
   }
 }
 
+/* Barra fija de contacto solo en móvil */
+.mobile-cta-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-cta-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    gap: 1px;
+    background: rgba(15, 23, 42, 0.98);
+    border-top: 1px solid rgba(148, 163, 184, 0.5);
+  }
+
+  .mobile-cta-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 0.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #f9fafb;
+  }
+
+  .mobile-cta-btn:first-child {
+    background: #111827; /* botón de llamar */
+  }
+
+  .mobile-cta-btn.alt {
+    background: #22c55e; /* botón de WhatsApp */
+    color: #022c22;
+  }
+
+  /* Dejar espacio para que la barra no tape contenido */
+  body {
+    padding-bottom: 56px;
+  }
+}
+
+
 /* ===========================
    SECCIÓN SERVICIOS (CUADRITOS)
    =========================== */
@@ -946,4 +992,75 @@ a {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+/* Ajustes extra para pantallas de teléfono */
+@media (max-width: 480px) {
+  body {
+    padding-top: 64px; /* un poco menos de altura para el header */
+  }
+
+  /* HERO más cómodo en móvil */
+  .hero {
+    min-height: 100vh;
+    align-items: flex-end;
+  }
+
+  .hero-inner {
+    padding: 0 16px 24px;
+  }
+
+  .hero-content-centered {
+    max-width: 100%;
+    padding: 18px 16px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+
+  .hero-content-centered h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero-benefits {
+    font-size: 0.88rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Servicios: tarjetas más compactas */
+  .services-section {
+    padding: 40px 0 36px;
+  }
+
+  .services-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .service-card {
+    padding: 14px 14px 16px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  }
+
+  .service-card h3 {
+    font-size: 0.98rem;
+  }
+
+  /* CTA final: títulos y botones adaptados */
+  .cta-top-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .cta-top-actions .btn {
+    width: 100%;
+  }
 }
