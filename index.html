@@ -16,27 +16,34 @@
 
   <!-- HEADER FIJO CON LOGO Y MENÚ -->
   <header class="site-header">
-    <div class="container site-header-inner">
-      <div class="site-logo">
-        <!-- Usa aquí tu nuevo logo optimizado -->
-        <img src="assets/logo.png" alt="Rectificaciones Osni" />
-      </div>
-
-      <nav class="site-nav">
-        <a href="#inicio">Inicio</a>
-        <a href="#quienes-somos">Quiénes somos</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#porque-nos-eligen">Por qué nos eligen</a>
-        <a
-          href="https://wa.me/50499645982?text=Hola%2C%20quiero%20cotizar%20una%20rectificaci%C3%B3n%20de%20motor"
-          target="_blank"
-          class="nav-cta"
-        >
-          WhatsApp
-        </a>
-      </nav>
+  <div class="container site-header-inner">
+    <div class="site-logo">
+      <img src="assets/logo-osni.png" alt="Rectificaciones Osni" />
     </div>
-  </header>
+
+    <!-- Botón hamburguesa (solo se mostrará en móvil con CSS) -->
+    <button class="nav-toggle" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#quienes-somos">Quiénes somos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#porque-nos-eligen">Por qué nos eligen</a>
+      <a
+        href="https://wa.me/50499645982?text=Hola%2C%20quiero%20cotizar%20una%20rectificaci%C3%B3n%20de%20motor"
+        target="_blank"
+        class="nav-cta"
+      >
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
 
 </main>
   <!-- HERO PRINCIPAL -->
@@ -363,21 +370,42 @@
   </div>
   <!-- ANIMACIONES AL HACER SCROLL -->
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const observer = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.18 });
-
-      document.querySelectorAll('.reveal').forEach(function (el) {
-        observer.observe(el);
+  document.addEventListener('DOMContentLoaded', function () {
+    /* Animación al hacer scroll */
+    const observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
       });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
     });
-  </script>
+
+    /* Menú móvil (hamburguesa) */
+    const navToggle = document.querySelector('.nav-toggle');
+    const siteNav = document.querySelector('.site-nav');
+
+    if (navToggle && siteNav) {
+      navToggle.addEventListener('click', function () {
+        siteNav.classList.toggle('open');
+        navToggle.classList.toggle('open');
+      });
+
+      /* Cerrar menú al hacer clic en un enlace */
+      siteNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          siteNav.classList.remove('open');
+          navToggle.classList.remove('open');
+        });
+      });
+    }
+  });
+</script>
+
 
 </body>
 </html>

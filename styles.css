@@ -96,6 +96,44 @@ a {
   color: #ffffff;
 }
 
+/* Botón hamburguesa (por defecto oculto en escritorio) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: auto;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Espaciado entre las rayitas */
+.nav-toggle span + span {
+  margin-top: 4px;
+}
+
+/* Animación cuando el menú está abierto */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+
 /* Botón de WhatsApp en el header */
 .nav-cta {
   padding: 0.5rem 1.5rem;
@@ -109,24 +147,50 @@ a {
 /* Versión móvil header */
 @media (max-width: 768px) {
   .site-header-inner {
-    flex-direction: row;
-    gap: 12px;
+    padding: 8px 16px;
   }
 
   .site-logo img {
     height: 40px;
   }
 
+  /* Mostramos el botón hamburguesa en móvil */
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Ocultamos el menú por defecto y lo mostramos como panel desplegable */
   .site-nav {
-    gap: 12px;
-    font-size: 0.85rem;
-    overflow-x: auto;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #020617;
+    padding: 10px 16px 14px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    color: #e5e7eb;
   }
 
   .nav-cta {
+    margin-top: 4px;
+    align-self: flex-start;
     padding-inline: 1.1rem;
   }
 }
+
 
 /* ========================
    BOTONES GENERALES
@@ -297,7 +361,6 @@ a {
   gap: 16px;
 }
 
-/* Hero responsive */
 @media (max-width: 768px) {
   .hero-inner {
     padding: 0 20px;
@@ -311,10 +374,12 @@ a {
     font-size: 0.95rem;
   }
 
+  /* Mostramos mejor la foto en móvil: centrada hacia arriba */
   .hero {
-    background-position: 65% center;
+    background-position: center top;
   }
 }
+
 
 /* Animación suave para el hero (elementos internos) */
 @keyframes fadeInUp-soft {
@@ -1003,6 +1068,7 @@ a {
   .hero {
     min-height: 100vh;
     align-items: flex-end;
+     background-position: center 20%;
   }
 
   .hero-inner {
